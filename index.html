@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de inversión</title>
+<link rel="shortcut icon" href="img/icono monedero.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1E9; --paper-2:#EDE9DD;
+    --ink:#1B2A1F; --ink-soft:#5A6657;
+    --pine:#1E3A2B; --pine-2:#2C5440;
+    --sage:#6B8A6E; --sage-soft:#DCE5D7;
+    --gold:#B6862C; --gold-soft:#EBD9AE;
+    --line:rgba(27,42,31,0.14); --line-soft:rgba(27,42,31,0.08);
+    --white:#FBFAF5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5;
+    -webkit-font-smoothing:antialiased; padding:32px 20px 80px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  header{margin-bottom:36px;}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:14px;}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(30px,6vw,56px);line-height:1.03;letter-spacing:-.01em;color:var(--pine);margin-bottom:14px;}
+  h1 em{font-style:italic;color:var(--gold);}
+  .lede{max-width:560px;color:var(--ink-soft);font-size:16px;}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:24px;}
+  .card-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;}
+  .card-num{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--gold);border:1px solid var(--gold-soft);background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none;}
+  .card-title{font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:var(--ink);}
+  .card-sub{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
+
+  /* escalera de tasas (firma) */
+  .stairs{display:flex;align-items:flex-end;gap:8px;height:200px;margin-top:6px;}
+  .step{flex:1;background:var(--sage-soft);border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;padding:10px 6px 0;display:flex;flex-direction:column;position:relative;transition:background .4s,border-color .4s,opacity .4s;transform-origin:bottom;animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards;}
+  @keyframes rise{from{transform:scaleY(0);opacity:0;}to{transform:scaleY(1);opacity:1;}}
+  .step .rate{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(13px,2.4vw,19px);color:var(--pine);}
+  .step .range{font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.25;}
+  .step.active{background:var(--pine);border-color:var(--pine);box-shadow:0 8px 24px rgba(30,58,43,.22);}
+  .step.active .rate{color:var(--gold-soft);}
+  .step.active .range{color:rgba(255,255,255,.78);}
+  .step.emp{background:var(--gold);border-color:var(--gold);box-shadow:0 8px 24px rgba(182,134,44,.28);}
+  .step.emp .rate{color:#fff;}
+  .step.emp .range{color:rgba(255,255,255,.85);}
+  .step.dim{opacity:.4;}
+  .step .flag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:10.5px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:20px;opacity:0;transition:opacity .4s;pointer-events:none;}
+  .step.active .flag,.step.emp .flag{opacity:1;}
+  .step.emp .flag{background:var(--pine);}
+  .step .flag::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--gold);border-bottom:none;}
+  .step.emp .flag::after{border-top-color:var(--pine);}
+
+  /* formulario */
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:7px;}
+  .field .hint{font-size:11.5px;color:var(--ink-soft);font-weight:400;}
+  .input-money{position:relative;}
+  .input-money::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--sage);font-weight:600;}
+  input[type=number]{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,background .2s;}
+  .input-money input{padding-left:26px;}
+  input[type=number]:focus{outline:none;border-color:var(--pine);background:#fff;}
+
+  .row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px;align-items:stretch;}
+  .slider-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .slider-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+  .slider-top label{font-size:13px;font-weight:600;}
+  .slider-val{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--pine);}
+  input[type=range]{width:100%;accent-color:var(--pine);height:6px;cursor:pointer;}
+  .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-soft);margin-top:6px;}
+
+  .check-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s;}
+  .check-box.on{border-color:var(--gold);background:#fff;}
+  .check-box input{width:20px;height:20px;accent-color:var(--gold);margin-top:2px;flex:none;cursor:pointer;}
+  .check-box .ctxt strong{display:block;font-size:14px;color:var(--ink);}
+  .check-box .ctxt span{font-size:12px;color:var(--ink-soft);}
+
+  .btn{margin-top:20px;width:100%;font-family:inherit;font-size:15px;font-weight:600;color:var(--white);background:var(--pine);border:none;border-radius:10px;padding:14px;cursor:pointer;transition:background .2s,transform .1s;}
+  .btn:hover{background:var(--pine-2);}
+  .btn:active{transform:translateY(1px);}
+  .err{color:#9a2f1f;font-size:13px;margin-top:12px;display:none;}
+
+  #results{display:none;}
+  #results.show{display:block;animation:fade .5s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .headline{background:var(--pine);color:#fff;border-radius:16px;padding:30px 28px;margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .headline .lbl{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px;}
+  .headline .big{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,5vw,44px);line-height:1;}
+  .headline .big.gold{color:var(--gold-soft);}
+  .headline .note{font-size:12.5px;color:rgba(255,255,255,.62);margin-top:8px;}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+  .mini{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;}
+  .mini .lbl{font-size:12px;color:var(--ink-soft);margin-bottom:8px;}
+  .mini .val{font-family:'Fraunces',serif;font-weight:600;font-size:24px;color:var(--ink);}
+  .mini .val.green{color:var(--pine);}
+  .mini .val.gold{color:var(--gold);}
+
+  .table-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .toggle{font-family:inherit;font-size:13px;font-weight:600;color:var(--pine);background:none;border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;}
+  .toggle:hover{background:var(--paper-2);}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:540px;}
+  thead th{background:var(--paper-2);color:var(--pine);font-weight:600;text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px;}
+  thead th:first-child{text-align:left;}
+  tbody td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums;}
+  tbody td:first-child{text-align:left;font-weight:600;color:var(--pine);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr.reinv td{background:rgba(182,134,44,.07);}
+  .tag{display:inline-block;font-size:10.5px;font-weight:600;color:var(--gold);background:var(--gold-soft);padding:2px 7px;border-radius:12px;}
+  .rate-cell{color:var(--sage);font-weight:600;}
+
+  footer{margin-top:28px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+
+  @media (max-width:760px){
+    body{padding:24px 16px 64px;}
+    .fields{grid-template-columns:1fr 1fr;}
+    .row2{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr;}
+    .headline{grid-template-columns:1fr;gap:20px;padding:24px 22px;}
+    .card{padding:20px;}
+  }
+  @media (max-width:480px){
+    .fields{grid-template-columns:1fr;}
+    .stairs{height:160px;gap:5px;}
+    .step{padding:8px 4px 0;}
+    .step .range{display:none;}
+    .step .flag{font-size:9.5px;padding:3px 7px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Plan personal de inversión</div>
+    <h1>Convierte tu ahorro mensual<br>en algo que <em>crece solo</em>.</h1>
+    <p class="lede">Aparta una parte de tu salario, reinviértela cada cierto tiempo y deja que el interés compuesto trabaje. Mira cuánto tendrías en el plazo que elijas.</p>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="card-num">1</span>
+      <div>
+        <div class="card-title">La escala de tasas</div>
+        <div class="card-sub">Mientras más alto sube tu capital, mejor es la tasa mensual. Los empleados tienen una tasa preferente fija de 2.60%.</div>
+      </div>
+    </div>
+    <div class="stairs" id="stairs"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="card-num">2</span>
+      <div>
+        <div class="card-title">Tus números</div>
+        <div class="card-sub">Llena tus datos y elige el plazo del plan.</div>
+      </div>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label>Salario mensual</label>
+        <div class="input-money"><input type="number" id="salario" value="800" min="0" step="50"></div>
+      </div>
+      <div class="field">
+        <label>Cuánto ahorras al mes <span class="hint">(de ese salario)</span></label>
+        <div class="input-money"><input type="number" id="ahorro" value="200" min="0" step="25"></div>
+      </div>
+      <div class="field">
+        <label>Reinviertes cada <span class="hint">(meses)</span></label>
+        <input type="number" id="frecuencia" value="6" min="1" max="120" step="1">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="slider-box">
+        <div class="slider-top">
+          <label for="plazo">Plazo del plan</label>
+          <span class="slider-val"><span id="plazo-val">10</span> años</span>
+        </div>
+        <input type="range" id="plazo" min="5" max="10" step="1" value="10">
+        <div class="ticks"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      </div>
+
+      <label class="check-box" id="emp-box">
+        <input type="checkbox" id="empleado">
+        <span class="ctxt">
+          <strong>Soy empleado</strong>
+          <span>Aplica tasa preferente de 2.60% mensual</span>
+        </span>
+      </label>
+    </div>
+
+    <button class="btn" id="calc">Calcular mi plan</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section id="results">
+    <div class="headline">
+      <div>
+        <div class="lbl">Inversión total <span id="r-plazo-lbl"></span></div>
+        <div class="big gold" id="r-total">$0.00</div>
+        <div class="note" id="r-total-note"></div>
+      </div>
+      <div>
+        <div class="lbl">Ahorro que queda sin reinvertir</div>
+        <div class="big" id="r-bolsa">$0.00</div>
+        <div class="note" id="r-bolsa-note"></div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="mini">
+        <div class="lbl">Lo que aportaste de tu bolsillo</div>
+        <div class="val green" id="r-aportes">$0.00</div>
+      </div>
+      <div class="mini">
+        <div class="lbl">Ganado solo en intereses</div>
+        <div class="val gold" id="r-intereses">$0.00</div>
+      </div>
+      <div class="mini">
+        <div class="lbl">Te queda libre cada mes</div>
+        <div class="val" id="r-libre">$0.00</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="table-tools">
+        <div>
+          <div class="card-title" style="font-size:18px;">Cómo crece año con año</div>
+          <div class="card-sub">Las filas <span class="tag">reinversión</span> marcan cuando tu ahorro pasa al capital.</div>
+        </div>
+        <button class="toggle" id="view-toggle">Ver mes a mes</button>
+      </div>
+      <div class="table-scroll">
+        <table id="tbl">
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <footer>
+    <strong>Cómo se calcula:</strong> cada mes apartas tu ahorro en una bolsa. Cada cierto número de meses esa bolsa se reinvierte y pasa al capital, que gana interés mensual según el tramo donde cae (1.00% a 2.25%). Si marcas <em>empleado</em>, se aplica una tasa fija de 2.60% en todo el plazo. El interés se reinvierte, así que se compone. El plazo es el que elijas, de 5 a 10 años.
+  </footer>
+
+</div>
+
+<script>
+  const EMP_RATE = 0.026;
+  const brackets = [
+    {max:3000,     rate:0.0100, range:'$0 – $3 000'},
+    {max:5000,     rate:0.0125, range:'$3 000 – $5 000'},
+    {max:10000,    rate:0.0150, range:'$5 000 – $10 000'},
+    {max:20000,    rate:0.0175, range:'$10 000 – $20 000'},
+    {max:30000,    rate:0.0200, range:'$20 000 – $30 000'},
+    {max:Infinity, rate:0.0225, range:'$30 000 +'},
+  ];
+  const usd = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  const pct = r => (r*100).toFixed(2)+'%';
+
+  function bracketIndex(amount){
+    for(let i=0;i<brackets.length;i++){ if(amount <= brackets[i].max) return i; }
+    return brackets.length-1;
+  }
+
+  function drawStairs(activeIdx, empleado){
+    const el = document.getElementById('stairs');
+    el.innerHTML = '';
+    brackets.forEach((b,i)=>{
+      const h = 30 + i*11;
+      const step = document.createElement('div');
+      let cls = 'step';
+      if(empleado) cls += ' dim';
+      else if(i===activeIdx) cls += ' active';
+      step.className = cls;
+      step.style.height = h + '%';
+      step.style.animationDelay = (i*0.05)+'s';
+      step.innerHTML =
+        (!empleado && i===activeIdx ? '<span class="flag">Aquí cae tu inversión</span>' : '') +
+        '<span class="rate">'+pct(b.rate)+'</span>' +
+        '<span class="range">'+b.range+'</span>';
+      el.appendChild(step);
+    });
+    if(empleado){
+      const step = document.createElement('div');
+      step.className = 'step emp';
+      step.style.height = '100%';
+      step.style.animationDelay = '0.3s';
+      step.innerHTML =
+        '<span class="flag">Tu tasa de empleado</span>' +
+        '<span class="rate">'+pct(EMP_RATE)+'</span>' +
+        '<span class="range">Empleado</span>';
+      el.appendChild(step);
+    }
+  }
+  drawStairs(-1, false);
+
+  let lastData = null;
+  let viewMode = 'year';
+
+  function simulate(ahorroMensual, frecuencia, years, empleado){
+    const MESES = years * 12;
+    let capital = 0, bolsa = 0, totalAportes = 0, totalIntereses = 0;
+    const months = [], yrs = [];
+    let yA = 0, yI = 0;
+
+    for(let m=1; m<=MESES; m++){
+      bolsa += ahorroMensual; totalAportes += ahorroMensual; yA += ahorroMensual;
+      let reinvertido = 0;
+      if(m % frecuencia === 0){ reinvertido = bolsa; capital += bolsa; bolsa = 0; }
+
+      const rate = capital > 0 ? (empleado ? EMP_RATE : brackets[bracketIndex(capital)].rate) : 0;
+      const interes = capital * rate;
+      capital += interes; totalIntereses += interes; yI += interes;
+
+      months.push({m, reinvertido, capital, bolsa, rate, interes});
+      if(m % 12 === 0){ yrs.push({year:m/12, aportes:yA, intereses:yI, capital, rate}); yA=0; yI=0; }
+    }
+    return {capital, bolsa, totalAportes, totalIntereses, months, years:yrs, finalIdx:bracketIndex(capital)};
+  }
+
+  function renderYearTable(d){
+    document.getElementById('thead').innerHTML =
+      '<tr><th>Año</th><th>Aportado</th><th>Intereses</th><th>Tasa</th><th>Inversión acumulada</th></tr>';
+    document.getElementById('tbody').innerHTML = d.years.map(y =>
+      '<tr><td>Año '+y.year+'</td><td>'+usd(y.aportes)+'</td><td>'+usd(y.intereses)+
+      '</td><td class="rate-cell">'+pct(y.rate)+'</td><td>'+usd(y.capital)+'</td></tr>'
+    ).join('');
+  }
+  function renderMonthTable(d){
+    document.getElementById('thead').innerHTML =
+      '<tr><th>Mes</th><th>Reinvertido</th><th>Tasa</th><th>Interés</th><th>Inversión</th><th>Bolsa</th></tr>';
+    document.getElementById('tbody').innerHTML = d.months.map(x =>
+      '<tr class="'+(x.reinvertido>0?'reinv':'')+'"><td>'+x.m+(x.reinvertido>0?' <span class="tag">reinversión</span>':'')+
+      '</td><td>'+(x.reinvertido>0?usd(x.reinvertido):'—')+'</td><td class="rate-cell">'+pct(x.rate)+
+      '</td><td>'+usd(x.interes)+'</td><td>'+usd(x.capital)+'</td><td>'+usd(x.bolsa)+'</td></tr>'
+    ).join('');
+  }
+  function renderTable(){
+    if(!lastData) return;
+    viewMode==='year' ? renderYearTable(lastData) : renderMonthTable(lastData);
+  }
+
+  function run(){
+    const salario = parseFloat(document.getElementById('salario').value);
+    const ahorro = parseFloat(document.getElementById('ahorro').value);
+    const frecuencia = parseInt(document.getElementById('frecuencia').value,10);
+    const years = parseInt(document.getElementById('plazo').value,10);
+    const empleado = document.getElementById('empleado').checked;
+    const err = document.getElementById('err');
+    err.style.display = 'none';
+    const fail = msg => { err.textContent = msg; err.style.display='block'; };
+
+    if(isNaN(salario)||salario<=0) return fail('Escribe un salario mensual válido.');
+    if(isNaN(ahorro)||ahorro<0) return fail('Escribe cuánto quieres ahorrar al mes.');
+    if(ahorro>salario) return fail('No puedes ahorrar más de lo que ganas. El ahorro debe ser menor o igual al salario.');
+    if(isNaN(frecuencia)||frecuencia<1||frecuencia>120) return fail('La reinversión debe ser entre 1 y 120 meses.');
+
+    const d = simulate(ahorro, frecuencia, years, empleado);
+    lastData = d;
+
+    document.getElementById('r-plazo-lbl').textContent = 'a los '+years+' años';
+    document.getElementById('r-total').textContent = usd(d.capital);
+    document.getElementById('r-bolsa').textContent = usd(d.bolsa);
+    document.getElementById('r-aportes').textContent = usd(d.totalAportes);
+    document.getElementById('r-intereses').textContent = usd(d.totalIntereses);
+    document.getElementById('r-libre').textContent = usd(salario - ahorro);
+    document.getElementById('r-total-note').textContent =
+      'Tu inversión se multiplicó por ' + (d.totalAportes>0 ? (d.capital/d.totalAportes).toFixed(1) : '0') + ' frente a lo que aportaste'+(empleado?' (tasa de empleado 2.60%)':'')+'.';
+    document.getElementById('r-bolsa-note').textContent =
+      d.bolsa>0 ? 'Lo apartado desde la última reinversión, aún en efectivo.' : 'Justo coincide: todo tu ahorro terminó reinvertido.';
+
+    drawStairs(d.finalIdx, empleado);
+    renderTable();
+
+    const res = document.getElementById('results');
+    res.classList.add('show');
+    res.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('plazo').addEventListener('input', e => {
+    document.getElementById('plazo-val').textContent = e.target.value;
+  });
+  document.getElementById('empleado').addEventListener('change', e => {
+    document.getElementById('emp-box').classList.toggle('on', e.target.checked);
+    drawStairs(-1, e.target.checked);
+  });
+  document.getElementById('calc').addEventListener('click', run);
+  document.querySelectorAll('input[type=number]').forEach(i =>
+    i.addEventListener('keydown', e => { if(e.key==='Enter') run(); })
+  );
+  document.getElementById('view-toggle').addEventListener('click', e => {
+    viewMode = viewMode==='year' ? 'month' : 'year';
+    e.target.textContent = viewMode==='year' ? 'Ver mes a mes' : 'Ver por año';
+    renderTable();
+  });
+</script>
+</body>
+</html>

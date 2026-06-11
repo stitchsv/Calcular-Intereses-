@@ -19,14 +19,10 @@
     --white:#FBFAF5;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    background:var(--paper); color:var(--ink); line-height:1.5;
-    -webkit-font-smoothing:antialiased; padding:32px 20px 80px;
-  }
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding:32px 20px 80px;}
   .wrap{max-width:920px;margin:0 auto;}
 
-  header{margin-bottom:36px;}
+  header{margin-bottom:30px;}
   .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:14px;}
   h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(30px,6vw,56px);line-height:1.03;letter-spacing:-.01em;color:var(--pine);margin-bottom:14px;}
   h1 em{font-style:italic;color:var(--gold);}
@@ -38,8 +34,9 @@
   .card-title{font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:var(--ink);}
   .card-sub{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
 
-  /* escalera de tasas (firma) */
-  .stairs{display:flex;align-items:flex-end;gap:8px;height:200px;margin-top:6px;}
+  /* escalera de tasas */
+  .logo{display:block;margin-bottom:18px;border-radius:15px;box-shadow:0 6px 18px rgba(30,58,43,.18);}
+  .stairs{display:flex;align-items:flex-end;gap:8px;height:200px;margin-top:32px;}
   .step{flex:1;background:var(--sage-soft);border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;padding:10px 6px 0;display:flex;flex-direction:column;position:relative;transition:background .4s,border-color .4s,opacity .4s;transform-origin:bottom;animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards;}
   @keyframes rise{from{transform:scaleY(0);opacity:0;}to{transform:scaleY(1);opacity:1;}}
   .step .rate{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(13px,2.4vw,19px);color:var(--pine);}
@@ -56,9 +53,21 @@
   .step.emp .flag{background:var(--pine);}
   .step .flag::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--gold);border-bottom:none;}
   .step.emp .flag::after{border-top-color:var(--pine);}
+  .step:last-child .flag{left:auto;right:0;transform:none;}
+  .step:last-child .flag::after{left:auto;right:16px;transform:none;}
+  .step:first-child .flag{left:0;transform:none;}
+  .step:first-child .flag::after{left:16px;transform:none;}
+
+  /* tabs de herramienta */
+  .tabs{display:flex;gap:6px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:24px;}
+  .tabs button{flex:1;border:none;background:none;font-family:'Fraunces',serif;font-size:15.5px;font-weight:600;color:var(--ink-soft);padding:13px;border-radius:8px;cursor:pointer;transition:.2s;}
+  .tabs button.on{background:var(--white);color:var(--pine);box-shadow:0 2px 8px rgba(27,42,31,.08);}
+
+  .tool{display:none;}
+  .tool.on{display:block;animation:fade .4s ease;}
 
   /* formulario */
-  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;}
   .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:7px;}
   .field .hint{font-size:11.5px;color:var(--ink-soft);font-weight:400;}
   .input-money{position:relative;}
@@ -66,6 +75,11 @@
   input[type=number]{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,background .2s;}
   .input-money input{padding-left:26px;}
   input[type=number]:focus{outline:none;border-color:var(--pine);background:#fff;}
+
+  .seg-label{font-size:13px;font-weight:600;margin:18px 0 9px;}
+  .seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;}
+  .seg button{flex:1;border:none;background:none;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink-soft);padding:11px 8px;border-radius:7px;cursor:pointer;transition:.2s;}
+  .seg button.on{background:var(--pine);color:#fff;}
 
   .row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px;align-items:stretch;}
   .slider-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
@@ -86,8 +100,8 @@
   .btn:active{transform:translateY(1px);}
   .err{color:#9a2f1f;font-size:13px;margin-top:12px;display:none;}
 
-  #results{display:none;}
-  #results.show{display:block;animation:fade .5s ease;}
+  .results{display:none;}
+  .results.show{display:block;animation:fade .5s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 
   .headline{background:var(--pine);color:#fff;border-radius:16px;padding:30px 28px;margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:26px;}
@@ -102,6 +116,21 @@
   .mini .val{font-family:'Fraunces',serif;font-weight:600;font-size:24px;color:var(--ink);}
   .mini .val.green{color:var(--pine);}
   .mini .val.gold{color:var(--gold);}
+
+  /* renta */
+  .renta-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px;}
+  .renta{border-radius:16px;padding:26px;border:1px solid var(--line);}
+  .renta.normal{background:var(--white);}
+  .renta.emp{background:var(--pine);color:#fff;border-color:var(--pine);}
+  .renta .tag-rate{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;margin-bottom:14px;}
+  .renta.normal .tag-rate{background:var(--sage-soft);color:var(--pine);}
+  .renta.emp .tag-rate{background:var(--gold);color:#fff;}
+  .renta .lbl{font-size:13px;color:var(--ink-soft);margin-bottom:6px;}
+  .renta.emp .lbl{color:rgba(255,255,255,.7);}
+  .renta .big{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,6vw,46px);line-height:1;color:var(--pine);}
+  .renta.emp .big{color:var(--gold-soft);}
+  .renta .per{font-size:13px;color:var(--ink-soft);margin-top:8px;}
+  .renta.emp .per{color:rgba(255,255,255,.7);}
 
   .table-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
   .toggle{font-family:inherit;font-size:13px;font-weight:600;color:var(--pine);background:none;border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;}
@@ -121,18 +150,18 @@
 
   @media (max-width:760px){
     body{padding:24px 16px 64px;}
-    .fields{grid-template-columns:1fr 1fr;}
-    .row2{grid-template-columns:1fr;}
     .cards{grid-template-columns:1fr;}
-    .headline{grid-template-columns:1fr;gap:20px;padding:24px 22px;}
+    .headline,.renta-cards{grid-template-columns:1fr;}
+    .headline{gap:20px;padding:24px 22px;}
+    .row2{grid-template-columns:1fr;}
     .card{padding:20px;}
   }
   @media (max-width:480px){
-    .fields{grid-template-columns:1fr;}
     .stairs{height:160px;gap:5px;}
     .step{padding:8px 4px 0;}
     .step .range{display:none;}
     .step .flag{font-size:9.5px;padding:3px 7px;}
+    .tabs button{font-size:14px;padding:11px;}
   }
 </style>
 </head>
@@ -140,14 +169,22 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">Plan personal de inversión</div>
-    <h1>Convierte tu ahorro mensual<br>en algo que <em>crece solo</em>.</h1>
-    <p class="lede">Aparta una parte de tu salario, reinviértela cada cierto tiempo y deja que el interés compuesto trabaje. Mira cuánto tendrías en el plazo que elijas.</p>
+    <svg class="logo" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inversión que crece">
+      <rect width="54" height="54" rx="15" fill="#1E3A2B"/>
+      <rect x="11.5" y="32" width="7" height="11" rx="2" fill="#6B8A6E"/>
+      <rect x="23.5" y="26" width="7" height="17" rx="2" fill="#9DB89E"/>
+      <rect x="35.5" y="20" width="7" height="23" rx="2" fill="#DCE5D7"/>
+      <path d="M13 30 L23 24 L31 27 L42 15" stroke="#B6862C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42 15 L36.4 15.4 M42 15 L41.6 20.6" stroke="#B6862C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="eyebrow">Plan personal de inversión Eduardo Guzmán</div>
+    <h1>Haga su dinero<br><em>trabajar por usted</em>.</h1>
+    <p class="lede">Proyecto enfocado en  mostrar cómo crece tu ahorro en el tiempo, o averigua cuánto te daría al mes un monto que ya tienes invertido.</p>
   </header>
 
   <section class="card">
     <div class="card-head">
-      <span class="card-num">1</span>
+      <span class="card-num">$</span>
       <div>
         <div class="card-title">La escala de tasas</div>
         <div class="card-sub">Mientras más alto sube tu capital, mejor es la tasa mensual. Los empleados tienen una tasa preferente fija de 2.60%.</div>
@@ -156,101 +193,154 @@
     <div class="stairs" id="stairs"></div>
   </section>
 
-  <section class="card">
-    <div class="card-head">
-      <span class="card-num">2</span>
-      <div>
-        <div class="card-title">Tus números</div>
-        <div class="card-sub">Llena tus datos y elige el plazo del plan.</div>
-      </div>
-    </div>
+  <div class="tabs">
+    <button class="on" data-tool="plan">Plan de crecimiento</button>
+    <button data-tool="renta">Renta mensual</button>
+  </div>
 
-    <div class="fields">
-      <div class="field">
-        <label>Salario mensual</label>
-        <div class="input-money"><input type="number" id="salario" value="800" min="0" step="50"></div>
-      </div>
-      <div class="field">
-        <label>Cuánto ahorras al mes <span class="hint">(de ese salario)</span></label>
-        <div class="input-money"><input type="number" id="ahorro" value="200" min="0" step="25"></div>
-      </div>
-      <div class="field">
-        <label>Reinviertes cada <span class="hint">(meses)</span></label>
-        <input type="number" id="frecuencia" value="6" min="1" max="120" step="1">
-      </div>
-    </div>
-
-    <div class="row2">
-      <div class="slider-box">
-        <div class="slider-top">
-          <label for="plazo">Plazo del plan</label>
-          <span class="slider-val"><span id="plazo-val">10</span> años</span>
-        </div>
-        <input type="range" id="plazo" min="5" max="10" step="1" value="10">
-        <div class="ticks"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
-      </div>
-
-      <label class="check-box" id="emp-box">
-        <input type="checkbox" id="empleado">
-        <span class="ctxt">
-          <strong>Soy empleado</strong>
-          <span>Aplica tasa preferente de 2.60% mensual</span>
-        </span>
-      </label>
-    </div>
-
-    <button class="btn" id="calc">Calcular mi plan</button>
-    <div class="err" id="err"></div>
-  </section>
-
-  <section id="results">
-    <div class="headline">
-      <div>
-        <div class="lbl">Inversión total <span id="r-plazo-lbl"></span></div>
-        <div class="big gold" id="r-total">$0.00</div>
-        <div class="note" id="r-total-note"></div>
-      </div>
-      <div>
-        <div class="lbl">Ahorro que queda sin reinvertir</div>
-        <div class="big" id="r-bolsa">$0.00</div>
-        <div class="note" id="r-bolsa-note"></div>
-      </div>
-    </div>
-
-    <div class="cards">
-      <div class="mini">
-        <div class="lbl">Lo que aportaste de tu bolsillo</div>
-        <div class="val green" id="r-aportes">$0.00</div>
-      </div>
-      <div class="mini">
-        <div class="lbl">Ganado solo en intereses</div>
-        <div class="val gold" id="r-intereses">$0.00</div>
-      </div>
-      <div class="mini">
-        <div class="lbl">Te queda libre cada mes</div>
-        <div class="val" id="r-libre">$0.00</div>
-      </div>
-    </div>
-
+  <!-- ============ HERRAMIENTA 1: PLAN ============ -->
+  <div class="tool on" id="tool-plan">
     <section class="card">
-      <div class="table-tools">
+      <div class="card-head">
+        <span class="card-num">1</span>
         <div>
-          <div class="card-title" style="font-size:18px;">Cómo crece año con año</div>
-          <div class="card-sub">Las filas <span class="tag">reinversión</span> marcan cuando tu ahorro pasa al capital.</div>
+          <div class="card-title">Tus números</div>
+          <div class="card-sub">Empieza con un monto (opcional) y agrega cada mes desde tu sueldo.</div>
         </div>
-        <button class="toggle" id="view-toggle">Ver mes a mes</button>
       </div>
-      <div class="table-scroll">
-        <table id="tbl">
-          <thead id="thead"></thead>
-          <tbody id="tbody"></tbody>
-        </table>
+
+      <div class="fields">
+        <div class="field">
+          <label>Salario mensual</label>
+          <div class="input-money"><input type="number" id="salario" value="800" min="0" step="50"></div>
+        </div>
+        <div class="field">
+          <label>Monto inicial </label>
+          <div class="input-money"><input type="number" id="inicial" value="1000" min="0" step="100"></div>
+        </div>
+        <div class="field">
+          <label>Cuánto ahorras al mes </label>
+          <div class="input-money"><input type="number" id="ahorro" value="200" min="0" step="25"></div>
+        </div>
+        <div class="field">
+          <label>Agregas tu ahorro cada <span class="hint">(meses)</span></label>
+          <input type="number" id="frecuencia" value="6" min="1" max="120" step="1">
+        </div>
       </div>
+
+      <div class="seg-label">¿Qué pasa con los intereses?</div>
+      <div class="seg" id="modo">
+        <button class="on" data-modo="reinvertir">Se reinvierten (crecen)</button>
+        <button data-modo="recibir">Los recibo cada mes</button>
+      </div>
+
+      <div class="row2">
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="plazo">Plazo del plan</label>
+            <span class="slider-val"><span id="plazo-val">10</span> años</span>
+          </div>
+          <input type="range" id="plazo" min="5" max="10" step="1" value="10">
+          <div class="ticks"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+        </div>
+        <label class="check-box" id="emp-box">
+          <input type="checkbox" id="empleado">
+          <span class="ctxt">
+            <strong>Soy empleado</strong>
+            <span>Tasa preferente de 2.60% mensual</span>
+          </span>
+        </label>
+      </div>
+
+      <button class="btn" id="calc">Calcular mi plan</button>
+      <div class="err" id="err"></div>
     </section>
-  </section>
+
+    <section class="results" id="results">
+      <div class="headline">
+        <div>
+          <div class="lbl" id="r-h1-lbl">Inversión total</div>
+          <div class="big gold" id="r-total">$0.00</div>
+          <div class="note" id="r-total-note"></div>
+        </div>
+        <div>
+          <div class="lbl" id="r-h2-lbl">Ahorro sin reinvertir</div>
+          <div class="big" id="r-bolsa">$0.00</div>
+          <div class="note" id="r-bolsa-note"></div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="mini">
+          <div class="lbl" id="r-c1-lbl">Lo que pusiste de tu bolsillo</div>
+          <div class="val green" id="r-aportes">$0.00</div>
+        </div>
+        <div class="mini">
+          <div class="lbl" id="r-c2-lbl">Ganado en intereses</div>
+          <div class="val gold" id="r-intereses">$0.00</div>
+        </div>
+        <div class="mini">
+          <div class="lbl">Te queda libre cada mes</div>
+          <div class="val" id="r-libre">$0.00</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="table-tools">
+          <div>
+            <div class="card-title" style="font-size:18px;">Año con año</div>
+            <div class="card-sub">Las filas <span class="tag">aporte</span> marcan cuando agregas tu ahorro al capital.</div>
+          </div>
+          <button class="toggle" id="view-toggle">Ver mes a mes</button>
+        </div>
+        <div class="table-scroll">
+          <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <!-- ============ HERRAMIENTA 2: RENTA ============ -->
+  <div class="tool" id="tool-renta">
+    <section class="card">
+      <div class="card-head">
+        <span class="card-num">2</span>
+        <div>
+          <div class="card-title">¿Cuánto me da al mes?</div>
+          <div class="card-sub">Pon un monto invertido y mira la renta mensual por intereses.</div>
+        </div>
+      </div>
+      <div class="fields" style="grid-template-columns:1fr;max-width:340px;">
+        <div class="field">
+          <label>Monto total invertido</label>
+          <div class="input-money"><input type="number" id="renta-monto" value="40000" min="0" step="1000"></div>
+        </div>
+      </div>
+      <button class="btn" id="calc-renta">Ver cuánto recibo al mes</button>
+      <div class="err" id="err-renta"></div>
+    </section>
+
+    <section class="results" id="renta-results">
+      <div class="renta-cards">
+        <div class="renta normal">
+          <span class="tag-rate" id="rn-rate">2.25%</span>
+          <div class="lbl">Renta mensual normal</div>
+          <div class="big" id="rn-mes">$0.00</div>
+          <div class="per" id="rn-anio"></div>
+        </div>
+        <div class="renta emp">
+          <span class="tag-rate">2.60%</span>
+          <div class="lbl">Renta mensual de empleado</div>
+          <div class="big" id="re-mes">$0.00</div>
+          <div class="per" id="re-anio"></div>
+        </div>
+      </div>
+      <p class="card-sub" id="renta-note" style="padding:4px 2px;"></p>
+    </section>
+  </div>
 
   <footer>
-    <strong>Cómo se calcula:</strong> cada mes apartas tu ahorro en una bolsa. Cada cierto número de meses esa bolsa se reinvierte y pasa al capital, que gana interés mensual según el tramo donde cae (1.00% a 2.25%). Si marcas <em>empleado</em>, se aplica una tasa fija de 2.60% en todo el plazo. El interés se reinvierte, así que se compone. El plazo es el que elijas, de 5 a 10 años.
+    <strong>Cómo funciona.</strong> En el <em>plan de crecimiento</em> arrancas con un monto inicial y agregas tu ahorro cada cierto número de meses; el capital gana interés mensual según el tramo (1.00% a 2.25%) o 2.60% si eres empleado. Puedes elegir que los intereses <em>se reinviertan</em> (se componen y crecen) o que <em>los recibas cada mes</em> como ingreso. En <em>renta mensual</em> pones un total ya invertido y ves cuánto genera al mes.
   </footer>
 
 </div>
@@ -267,143 +357,155 @@
   ];
   const usd = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
   const pct = r => (r*100).toFixed(2)+'%';
-
-  function bracketIndex(amount){
-    for(let i=0;i<brackets.length;i++){ if(amount <= brackets[i].max) return i; }
-    return brackets.length-1;
-  }
+  const bracketIndex = a => { for(let i=0;i<brackets.length;i++){ if(a<=brackets[i].max) return i; } return brackets.length-1; };
 
   function drawStairs(activeIdx, empleado){
-    const el = document.getElementById('stairs');
-    el.innerHTML = '';
+    const el = document.getElementById('stairs'); el.innerHTML='';
     brackets.forEach((b,i)=>{
       const h = 30 + i*11;
       const step = document.createElement('div');
-      let cls = 'step';
-      if(empleado) cls += ' dim';
-      else if(i===activeIdx) cls += ' active';
-      step.className = cls;
-      step.style.height = h + '%';
-      step.style.animationDelay = (i*0.05)+'s';
-      step.innerHTML =
-        (!empleado && i===activeIdx ? '<span class="flag">Aquí cae tu inversión</span>' : '') +
-        '<span class="rate">'+pct(b.rate)+'</span>' +
-        '<span class="range">'+b.range+'</span>';
+      let cls='step'; if(empleado) cls+=' dim'; else if(i===activeIdx) cls+=' active';
+      step.className=cls; step.style.height=h+'%'; step.style.animationDelay=(i*0.05)+'s';
+      step.innerHTML=(!empleado&&i===activeIdx?'<span class="flag">Aquí cae</span>':'')+
+        '<span class="rate">'+pct(b.rate)+'</span><span class="range">'+b.range+'</span>';
       el.appendChild(step);
     });
     if(empleado){
-      const step = document.createElement('div');
-      step.className = 'step emp';
-      step.style.height = '100%';
-      step.style.animationDelay = '0.3s';
-      step.innerHTML =
-        '<span class="flag">Tu tasa de empleado</span>' +
-        '<span class="rate">'+pct(EMP_RATE)+'</span>' +
-        '<span class="range">Empleado</span>';
+      const step=document.createElement('div'); step.className='step emp';
+      step.style.height='100%'; step.style.animationDelay='0.3s';
+      step.innerHTML='<span class="flag">Empleado</span><span class="rate">'+pct(EMP_RATE)+'</span><span class="range">Empleado</span>';
       el.appendChild(step);
     }
   }
-  drawStairs(-1, false);
+  drawStairs(-1,false);
 
-  let lastData = null;
-  let viewMode = 'year';
+  /* ----- tabs ----- */
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const t=b.dataset.tool;
+    document.getElementById('tool-plan').classList.toggle('on',t==='plan');
+    document.getElementById('tool-renta').classList.toggle('on',t==='renta');
+    drawStairs(-1,false);
+  }));
 
-  function simulate(ahorroMensual, frecuencia, years, empleado){
-    const MESES = years * 12;
-    let capital = 0, bolsa = 0, totalAportes = 0, totalIntereses = 0;
-    const months = [], yrs = [];
-    let yA = 0, yI = 0;
+  /* ----- modo intereses ----- */
+  let reinvertir = true;
+  document.querySelectorAll('#modo button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#modo button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); reinvertir = b.dataset.modo==='reinvertir';
+  }));
 
-    for(let m=1; m<=MESES; m++){
-      bolsa += ahorroMensual; totalAportes += ahorroMensual; yA += ahorroMensual;
-      let reinvertido = 0;
-      if(m % frecuencia === 0){ reinvertido = bolsa; capital += bolsa; bolsa = 0; }
+  /* ----- plan ----- */
+  let lastData=null, viewMode='year';
 
-      const rate = capital > 0 ? (empleado ? EMP_RATE : brackets[bracketIndex(capital)].rate) : 0;
-      const interes = capital * rate;
-      capital += interes; totalIntereses += interes; yI += interes;
-
-      months.push({m, reinvertido, capital, bolsa, rate, interes});
-      if(m % 12 === 0){ yrs.push({year:m/12, aportes:yA, intereses:yI, capital, rate}); yA=0; yI=0; }
+  function simulate(o){
+    const MESES=o.years*12;
+    let capital=o.inicial, bolsa=0, totalAportes=0, totalIntereses=0;
+    const months=[], yrs=[]; let yA=0,yI=0;
+    for(let m=1;m<=MESES;m++){
+      bolsa+=o.ahorro; totalAportes+=o.ahorro; yA+=o.ahorro;
+      let agregado=0;
+      if(m%o.frecuencia===0){ agregado=bolsa; capital+=bolsa; bolsa=0; }
+      const rate=capital>0?(o.empleado?EMP_RATE:brackets[bracketIndex(capital)].rate):0;
+      const interes=capital*rate;
+      if(o.reinvertir) capital+=interes;
+      totalIntereses+=interes; yI+=interes;
+      months.push({m,agregado,capital,bolsa,rate,interes});
+      if(m%12===0){ yrs.push({year:m/12,aportes:yA,intereses:yI,capital,rate}); yA=0;yI=0; }
     }
-    return {capital, bolsa, totalAportes, totalIntereses, months, years:yrs, finalIdx:bracketIndex(capital)};
+    return {capital,bolsa,totalAportes,totalIntereses,months,years:yrs,
+            finalIdx:bracketIndex(capital),lastInteres:months[MESES-1].interes};
   }
 
-  function renderYearTable(d){
-    document.getElementById('thead').innerHTML =
-      '<tr><th>Año</th><th>Aportado</th><th>Intereses</th><th>Tasa</th><th>Inversión acumulada</th></tr>';
-    document.getElementById('tbody').innerHTML = d.years.map(y =>
-      '<tr><td>Año '+y.year+'</td><td>'+usd(y.aportes)+'</td><td>'+usd(y.intereses)+
-      '</td><td class="rate-cell">'+pct(y.rate)+'</td><td>'+usd(y.capital)+'</td></tr>'
-    ).join('');
-  }
-  function renderMonthTable(d){
-    document.getElementById('thead').innerHTML =
-      '<tr><th>Mes</th><th>Reinvertido</th><th>Tasa</th><th>Interés</th><th>Inversión</th><th>Bolsa</th></tr>';
-    document.getElementById('tbody').innerHTML = d.months.map(x =>
-      '<tr class="'+(x.reinvertido>0?'reinv':'')+'"><td>'+x.m+(x.reinvertido>0?' <span class="tag">reinversión</span>':'')+
-      '</td><td>'+(x.reinvertido>0?usd(x.reinvertido):'—')+'</td><td class="rate-cell">'+pct(x.rate)+
-      '</td><td>'+usd(x.interes)+'</td><td>'+usd(x.capital)+'</td><td>'+usd(x.bolsa)+'</td></tr>'
-    ).join('');
-  }
   function renderTable(){
     if(!lastData) return;
-    viewMode==='year' ? renderYearTable(lastData) : renderMonthTable(lastData);
+    const d=lastData, reinv=d.reinv;
+    if(viewMode==='year'){
+      document.getElementById('thead').innerHTML='<tr><th>Año</th><th>Aportado</th><th>'+(reinv?'Intereses':'Intereses recibidos')+'</th><th>Tasa</th><th>'+(reinv?'Inversión acumulada':'Capital acumulado')+'</th></tr>';
+      document.getElementById('tbody').innerHTML=d.years.map(y=>
+        '<tr><td>Año '+y.year+'</td><td>'+usd(y.aportes)+'</td><td>'+usd(y.intereses)+'</td><td class="rate-cell">'+pct(y.rate)+'</td><td>'+usd(y.capital)+'</td></tr>').join('');
+    } else {
+      document.getElementById('thead').innerHTML='<tr><th>Mes</th><th>Agregado</th><th>Tasa</th><th>'+(reinv?'Interés':'Interés recibido')+'</th><th>'+(reinv?'Inversión':'Capital')+'</th><th>Bolsa</th></tr>';
+      document.getElementById('tbody').innerHTML=d.months.map(x=>
+        '<tr class="'+(x.agregado>0?'reinv':'')+'"><td>'+x.m+(x.agregado>0?' <span class="tag">aporte</span>':'')+'</td><td>'+(x.agregado>0?usd(x.agregado):'—')+'</td><td class="rate-cell">'+pct(x.rate)+'</td><td>'+usd(x.interes)+'</td><td>'+usd(x.capital)+'</td><td>'+usd(x.bolsa)+'</td></tr>').join('');
+    }
   }
 
-  function run(){
-    const salario = parseFloat(document.getElementById('salario').value);
-    const ahorro = parseFloat(document.getElementById('ahorro').value);
-    const frecuencia = parseInt(document.getElementById('frecuencia').value,10);
-    const years = parseInt(document.getElementById('plazo').value,10);
-    const empleado = document.getElementById('empleado').checked;
-    const err = document.getElementById('err');
-    err.style.display = 'none';
-    const fail = msg => { err.textContent = msg; err.style.display='block'; };
-
+  function runPlan(){
+    const salario=parseFloat(salarioEl.value), inicial=parseFloat(inicialEl.value),
+          ahorro=parseFloat(ahorroEl.value), frecuencia=parseInt(frecuenciaEl.value,10),
+          years=parseInt(plazoEl.value,10), empleado=empleadoEl.checked;
+    const err=document.getElementById('err'); err.style.display='none';
+    const fail=m=>{err.textContent=m;err.style.display='block';};
     if(isNaN(salario)||salario<=0) return fail('Escribe un salario mensual válido.');
+    if(isNaN(inicial)||inicial<0) return fail('El monto inicial no puede ser negativo.');
     if(isNaN(ahorro)||ahorro<0) return fail('Escribe cuánto quieres ahorrar al mes.');
-    if(ahorro>salario) return fail('No puedes ahorrar más de lo que ganas. El ahorro debe ser menor o igual al salario.');
-    if(isNaN(frecuencia)||frecuencia<1||frecuencia>120) return fail('La reinversión debe ser entre 1 y 120 meses.');
+    if(ahorro>salario) return fail('No puedes ahorrar más de lo que ganas.');
+    if(isNaN(frecuencia)||frecuencia<1||frecuencia>120) return fail('La frecuencia debe ser entre 1 y 120 meses.');
 
-    const d = simulate(ahorro, frecuencia, years, empleado);
-    lastData = d;
+    const d=simulate({inicial,ahorro,frecuencia,years,empleado,reinvertir});
+    d.reinv=reinvertir; lastData=d;
+    const puesto=inicial+d.totalAportes;
 
-    document.getElementById('r-plazo-lbl').textContent = 'a los '+years+' años';
-    document.getElementById('r-total').textContent = usd(d.capital);
-    document.getElementById('r-bolsa').textContent = usd(d.bolsa);
-    document.getElementById('r-aportes').textContent = usd(d.totalAportes);
-    document.getElementById('r-intereses').textContent = usd(d.totalIntereses);
-    document.getElementById('r-libre').textContent = usd(salario - ahorro);
-    document.getElementById('r-total-note').textContent =
-      'Tu inversión se multiplicó por ' + (d.totalAportes>0 ? (d.capital/d.totalAportes).toFixed(1) : '0') + ' frente a lo que aportaste'+(empleado?' (tasa de empleado 2.60%)':'')+'.';
-    document.getElementById('r-bolsa-note').textContent =
-      d.bolsa>0 ? 'Lo apartado desde la última reinversión, aún en efectivo.' : 'Justo coincide: todo tu ahorro terminó reinvertido.';
+    if(reinvertir){
+      document.getElementById('r-h1-lbl').textContent='Inversión total a los '+years+' años';
+      document.getElementById('r-total').textContent=usd(d.capital);
+      document.getElementById('r-total-note').textContent='Multiplicaste por '+(puesto>0?(d.capital/puesto).toFixed(1):'0')+' lo que pusiste'+(empleado?' (tasa de empleado)':'')+'.';
+      document.getElementById('r-h2-lbl').textContent='Ahorro sin reinvertir';
+      document.getElementById('r-bolsa').textContent=usd(d.bolsa);
+      document.getElementById('r-bolsa-note').textContent=d.bolsa>0?'Apartado desde el último aporte, aún en efectivo.':'Todo terminó dentro del capital.';
+      document.getElementById('r-c2-lbl').textContent='Ganado en intereses';
+      document.getElementById('r-intereses').textContent=usd(d.totalIntereses);
+    } else {
+      document.getElementById('r-h1-lbl').textContent='Capital acumulado a los '+years+' años';
+      document.getElementById('r-total').textContent=usd(d.capital);
+      document.getElementById('r-total-note').textContent='Solo de tus aportes; los intereses los fuiste recibiendo.';
+      document.getElementById('r-h2-lbl').textContent='Intereses recibidos en total';
+      document.getElementById('r-bolsa').textContent=usd(d.totalIntereses);
+      document.getElementById('r-bolsa-note').textContent='Ingreso que sacaste a lo largo del plazo.';
+      document.getElementById('r-c2-lbl').textContent='Renta el último mes';
+      document.getElementById('r-intereses').textContent=usd(d.lastInteres);
+    }
+    document.getElementById('r-c1-lbl').textContent='Lo que pusiste de tu bolsillo';
+    document.getElementById('r-aportes').textContent=usd(puesto);
+    document.getElementById('r-libre').textContent=usd(salario-ahorro);
 
-    drawStairs(d.finalIdx, empleado);
+    drawStairs(d.finalIdx,empleado);
     renderTable();
-
-    const res = document.getElementById('results');
-    res.classList.add('show');
-    res.scrollIntoView({behavior:'smooth', block:'start'});
+    const res=document.getElementById('results'); res.classList.add('show');
+    res.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
-  document.getElementById('plazo').addEventListener('input', e => {
-    document.getElementById('plazo-val').textContent = e.target.value;
-  });
-  document.getElementById('empleado').addEventListener('change', e => {
-    document.getElementById('emp-box').classList.toggle('on', e.target.checked);
-    drawStairs(-1, e.target.checked);
-  });
-  document.getElementById('calc').addEventListener('click', run);
-  document.querySelectorAll('input[type=number]').forEach(i =>
-    i.addEventListener('keydown', e => { if(e.key==='Enter') run(); })
-  );
-  document.getElementById('view-toggle').addEventListener('click', e => {
-    viewMode = viewMode==='year' ? 'month' : 'year';
-    e.target.textContent = viewMode==='year' ? 'Ver mes a mes' : 'Ver por año';
-    renderTable();
-  });
+  /* ----- renta ----- */
+  function runRenta(){
+    const total=parseFloat(document.getElementById('renta-monto').value);
+    const err=document.getElementById('err-renta'); err.style.display='none';
+    if(isNaN(total)||total<=0){err.textContent='Escribe un monto válido.';err.style.display='block';return;}
+    const idx=bracketIndex(total), rateN=brackets[idx].rate;
+    const mesN=total*rateN, mesE=total*EMP_RATE;
+    document.getElementById('rn-rate').textContent=pct(rateN);
+    document.getElementById('rn-mes').textContent=usd(mesN);
+    document.getElementById('rn-anio').textContent=usd(mesN*12)+' al año';
+    document.getElementById('re-mes').textContent=usd(mesE);
+    document.getElementById('re-anio').textContent=usd(mesE*12)+' al año';
+    document.getElementById('renta-note').textContent='Un monto de '+usd(total)+' cae en el tramo de '+pct(rateN)+'. Como empleado recibirías '+usd(mesE)+' al mes en vez de '+usd(mesN)+'.';
+    drawStairs(idx,false);
+    const res=document.getElementById('renta-results'); res.classList.add('show');
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  /* ----- refs y eventos ----- */
+  const salarioEl=document.getElementById('salario'), inicialEl=document.getElementById('inicial'),
+        ahorroEl=document.getElementById('ahorro'), frecuenciaEl=document.getElementById('frecuencia'),
+        plazoEl=document.getElementById('plazo'), empleadoEl=document.getElementById('empleado');
+
+  plazoEl.addEventListener('input',e=>document.getElementById('plazo-val').textContent=e.target.value);
+  empleadoEl.addEventListener('change',e=>{document.getElementById('emp-box').classList.toggle('on',e.target.checked);drawStairs(-1,e.target.checked);});
+  document.getElementById('calc').addEventListener('click',runPlan);
+  document.getElementById('calc-renta').addEventListener('click',runRenta);
+  document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){document.getElementById('tool-renta').classList.contains('on')?runRenta():runPlan();}}));
+  document.getElementById('view-toggle').addEventListener('click',e=>{viewMode=viewMode==='year'?'month':'year';e.target.textContent=viewMode==='year'?'Ver mes a mes':'Ver por año';renderTable();});
 </script>
 </body>
 </html>
